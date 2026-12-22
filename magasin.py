@@ -7,7 +7,7 @@
 # Votre travail : le réusiner en appliquant les patrons appris.
 # ============================================================
 
-
+from abc import ABC, abstractmethod
 # ============================================================
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
@@ -30,13 +30,94 @@ def historique() -> list:
     return list(_ventes)
 
 
+
+
+
+
+class ComposantVentes(ABC):
+    def __init__(self, nom):
+        self._nom = nom
+
+    @abstractmethod
+    def nom(self) -> str:
+        pass
+
+    @abstractmethod
+    def ventes_totales(self) -> float:
+        pass
+
+    @abstractmethod
+    def nombre_transactions(self) -> int:
+        pass
+
+    def afficher(self, indent: int = 0) -> None:
+        pass
+
+
+
+class Feuille(ComposantVentes):
+    pass
+
+
+class Composite(ComposantVentes):
+    def __init__(self, nom):
+        super().__init__(nom)
+        self._enfants = []
+
+        
+    def nom(self) -> str:
+        return self._nom
+
+    def ajouter(self, enfant: ComposantVentes) -> None:
+        self._enfants.append(enfant)
+
+    
+    def ventes_totales(self) -> float:
+        return sum(enfant.ventes_totales() for enfant in self._enfants)
+
+    
+    def nombre_transactions(self) -> int:
+        return sum(enfant.nombre_transactions() for enfant in self._enfants)
+
+    def afficher(self, indent: int = 0) -> None:
+        prefix = "  " * indent
+        print(f"{prefix}👤 {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # ============================================================
 # Employe
 # ============================================================
 
-class Employe:
+class Employe(Feuille):
     def __init__(self, nom: str):
-        self._nom = nom
+        super()._init_(nom)
 
     @property
     def nom(self) -> str:
@@ -65,105 +146,31 @@ class Employe:
 # Succursale
 # ============================================================
 
-class Succursale:
-    def __init__(self, nom: str):
-        self._nom = nom
-        self._employes = []
+class Succursale(Composite):
+    pass
+    
+        
 
-    @property
-    def nom(self) -> str:
-        return self._nom
-
-    def ajouter_employe(self, employe: Employe) -> None:
-        self._employes.append(employe)
-
-    def ventes_totales(self) -> float:
-        total = 0.0
-        for e in self._employes:
-            total += e.ventes_totales()
-        return total
-
-    def nombre_transactions(self) -> int:
-        count = 0
-        for e in self._employes:
-            count += e.nombre_transactions()
-        return count
-
-    def afficher(self, indent: int = 0) -> None:
-        prefix = "  " * indent
-        print(f"{prefix}🏬 Succursale : {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
-        for e in self._employes:
-            e.afficher(indent + 1)
 
 
 # ============================================================
 # Region
 # ============================================================
 
-class Region:
-    def __init__(self, nom: str):
-        self._nom = nom
-        self._succursales = []
+class Region(Composite):
+    pass
 
-    @property
-    def nom(self) -> str:
-        return self._nom
-
-    def ajouter_succursale(self, succursale: Succursale) -> None:
-        self._succursales.append(succursale)
-
-    def ventes_totales(self) -> float:
-        total = 0.0
-        for s in self._succursales:
-            total += s.ventes_totales()
-        return total
-
-    def nombre_transactions(self) -> int:
-        count = 0
-        for s in self._succursales:
-            count += s.nombre_transactions()
-        return count
-
-    def afficher(self, indent: int = 0) -> None:
-        prefix = "  " * indent
-        print(f"{prefix}🗺️ Région : {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
-        for s in self._succursales:
-            s.afficher(indent + 1)
 
 
 # ============================================================
 # Compagnie
 # ============================================================
 
-class Compagnie:
-    def __init__(self, nom: str):
-        self._nom = nom
-        self._regions = []
+class Compagnie(Composite):
+    pass
+        
 
-    @property
-    def nom(self) -> str:
-        return self._nom
 
-    def ajouter_region(self, region: Region) -> None:
-        self._regions.append(region)
-
-    def ventes_totales(self) -> float:
-        total = 0.0
-        for r in self._regions:
-            total += r.ventes_totales()
-        return total
-
-    def nombre_transactions(self) -> int:
-        count = 0
-        for r in self._regions:
-            count += r.nombre_transactions()
-        return count
-
-    def afficher(self, indent: int = 0) -> None:
-        prefix = "  " * indent
-        print(f"{prefix}🏢 Compagnie : {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
-        for r in self._regions:
-            r.afficher(indent + 1)
 
 
 # ============================================================
@@ -185,19 +192,19 @@ if __name__ == "__main__":
 
     # Succursales
     montreal = Succursale("Montréal-Centre")
-    montreal.ajouter_employe(alice)
-    montreal.ajouter_employe(bob)
+    montreal.ajouter(alice)
+    montreal.ajouter(bob)
 
     laval = Succursale("Laval")
-    laval.ajouter_employe(carol)
+    laval.ajouter(carol)
 
     # Région et compagnie
     quebec = Region("Québec")
-    quebec.ajouter_succursale(montreal)
-    quebec.ajouter_succursale(laval)
+    quebec.ajouter(montreal)
+    quebec.ajouter(laval)
 
     gamezone = Compagnie("GameZone Inc.")
-    gamezone.ajouter_region(quebec)
+    gamezone.ajouter(quebec)
 
     # Affichage
     gamezone.afficher()
