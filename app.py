@@ -10,6 +10,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, render_template
+from magasin import RegistreVentes
 # TODO (Partie B) : remplacer enregistrer_vente, total_par_categorie et
 # historique par RegistreVentes (importé depuis magasin)
 from magasin import (Employe, Succursale, Region, Compagnie,
@@ -21,19 +22,19 @@ app = Flask(__name__)
 # ── Données : ventes ───────────────────────────────────────
 # TODO (Partie B) : remplacer chaque appel à enregistrer_vente(...)
 # par RegistreVentes().enregistrer(...)
-
-enregistrer_vente("Alice",  59.99, "Jeux vidéo")
-enregistrer_vente("Alice",  24.50, "Cartes à collectionner")
-enregistrer_vente("Alice", 119.00, "Jeux vidéo")
-enregistrer_vente("Bob",    89.99, "Jeux vidéo")
-enregistrer_vente("Bob",    34.25, "Jeux de société")
-enregistrer_vente("Carol",  44.00, "Jeux de société")
-enregistrer_vente("Carol",  12.75, "Cartes à collectionner")
-enregistrer_vente("David",  79.99, "Jeux vidéo")
-enregistrer_vente("David",  19.99, "Cartes à collectionner")
-enregistrer_vente("Emma",   64.50, "Jeux de société")
-enregistrer_vente("Emma",   29.99, "Jeux vidéo")
-enregistrer_vente("Félix",  15.00, "Cartes à collectionner")
+ventes = RegistreVentes
+ventes.enregistrer("Alice",  59.99, "Jeux vidéo")
+ventes.enregistrer("Alice",  24.50, "Cartes à collectionner")
+ventes.enregistrer("Alice", 119.00, "Jeux vidéo")
+ventes.enregistrer("Bob",    89.99, "Jeux vidéo")
+ventes.enregistrer("Bob",    34.25, "Jeux de société")
+ventes.enregistrer("Carol",  44.00, "Jeux de société")
+ventes.enregistrer("Carol",  12.75, "Cartes à collectionner")
+ventes.enregistrer("David",  79.99, "Jeux vidéo")
+ventes.enregistrer("David",  19.99, "Cartes à collectionner")
+ventes.enregistrer("Emma",   64.50, "Jeux de société")
+ventes.enregistrer("Emma",   29.99, "Jeux vidéo")
+ventes.enregistrer("Félix",  15.00, "Cartes à collectionner")
 
 
 # ── Données : hiérarchie ───────────────────────────────────
