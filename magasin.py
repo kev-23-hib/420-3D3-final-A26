@@ -117,7 +117,7 @@ class Composite(ComposantVentes):
 
 class Employe(Feuille):
     def __init__(self, nom: str):
-        super()._init_(nom)
+        super().__init__(nom)
 
     @property
     def nom(self) -> str:
